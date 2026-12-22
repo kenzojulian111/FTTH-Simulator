@@ -197,7 +197,7 @@ describe("HTTP project API adapter", () => {
 
   it("persists the project before calculating with the canonical saved ID", async () => {
     const project = createEmptyProject("Save before calculation");
-    const savedProject = { ...project, updatedAt: "2026-10-17T09:00:00Z" };
+    const savedProject = { ...project, id: "canonical-saved-id", updatedAt: "2026-10-17T09:00:00Z" };
     const cost = { projectId: project.id, calculatedAt: savedProject.updatedAt, currency: "IDR", totalAmount: 0, items: [], totalCapex: 0, costPerConnectedCustomer: null, connectedCustomerCount: 0 };
     const fetchMock = vi.fn()
       .mockResolvedValueOnce({ ok: true, status: 200, json: async () => savedProject })
@@ -215,7 +215,7 @@ describe("HTTP project API adapter", () => {
     expect(outcome?.project.updatedAt).toBe(savedProject.updatedAt);
     expect(outcome?.result).toEqual(cost);
     expect(fetchMock.mock.calls[0][1].method).toBe("PUT");
-    expect(fetchMock.mock.calls[1][0]).toBe(`/api/v1/projects/${project.id}/calculations/construction-cost`);
+    expect(fetchMock.mock.calls[1][0]).toBe(`http://localhost:8000/api/v1/projects/${savedProject.id}/calculations/construction-cost`);
     expect(fetchMock.mock.calls[1][1].body).toBeUndefined();
   });
 });

@@ -75,6 +75,6 @@ try {
 }
 
 start("FastAPI canonical API :8000", python, ["-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1"]);
-start("Vite", "npm", ["run", "dev"]);
+start("Vite", process.execPath, [path.join(root, "node_modules", "vite", "bin", "vite.js")]);
 
 console.log("FTTH dev stack starting: FastAPI + SQLite :8000, Vite :5173. Rust is not used by the application stack.");
